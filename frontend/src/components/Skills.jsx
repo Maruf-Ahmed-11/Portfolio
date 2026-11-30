@@ -18,9 +18,17 @@ import {
   SiTypescript,
   SiFigma,
   SiNotion,
+  SiExpress,
+  SiStripe,
+  SiShadcnui,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
-import { HiOutlineCode, HiOutlineServer, HiOutlineTerminal } from "react-icons/hi";
+import {
+  HiOutlineCode,
+  HiOutlineServer,
+  HiOutlineTerminal,
+  HiOutlineShieldCheck,
+} from "react-icons/hi";
 
 const categories = [
   { id: "all", name: "All Skills" },
@@ -82,21 +90,49 @@ const skillsData = [
     level: "Proficient",
     description: "Utility classes, Flex/Grid layouts, Dark mode, Custom themes",
   },
-
-  // Backend & Database
   {
-    name: "Node.js (Basics)",
+    name: "shadcn/ui & Component Systems",
+    category: "frontend",
+    icon: SiShadcnui,
+    level: "Proficient",
+    description: "Accessible UI primitives, Reusable components, Custom design tokens",
+  },
+
+  // Backend, Auth & Payments
+  {
+    name: "Node.js",
     category: "backend",
     icon: FaNodeJs,
-    level: "Familiar",
-    description: "Server architecture, Event loop, NPM packages, API endpoints",
+    level: "Proficient",
+    description: "REST API architecture, Event loop, NPM packages, Server-side logic",
   },
   {
-    name: "MongoDB (CRUD)",
+    name: "Express.js",
+    category: "backend",
+    icon: SiExpress,
+    level: "Proficient",
+    description: "RESTful APIs, Middleware, Route protection, Backend services",
+  },
+  {
+    name: "MongoDB",
     category: "backend",
     icon: SiMongodb,
-    level: "Familiar",
+    level: "Proficient",
     description: "Collections, Documents, Query filters, Aggregations, CRUD",
+  },
+  {
+    name: "Better-Auth & Authentication",
+    category: "backend",
+    icon: HiOutlineShieldCheck,
+    level: "Proficient",
+    description: "Session management, OAuth login, Role-based access, MongoDB adapter",
+  },
+  {
+    name: "Stripe Payments",
+    category: "backend",
+    icon: SiStripe,
+    level: "Proficient",
+    description: "Checkout sessions, Payment integration, Tuition & SaaS billing flows",
   },
 
   // Deployment Platform

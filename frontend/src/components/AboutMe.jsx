@@ -103,7 +103,7 @@ const AboutMe = () => {
             {/* Micro Stats */}
             <div className="grid grid-cols-3 gap-3 pt-6 mt-6 border-t border-purple-500/20 text-center">
               <div className="p-2.5 bg-[#140a28]/70 rounded-xl border border-purple-500/20">
-                <span className="block text-2xl font-black text-purple-400">3+</span>
+                <span className="block text-2xl font-black text-purple-400">7+</span>
                 <span className="text-[11px] text-zinc-400 font-semibold">Live Projects</span>
               </div>
               <div className="p-2.5 bg-[#140a28]/70 rounded-xl border border-purple-500/20">
