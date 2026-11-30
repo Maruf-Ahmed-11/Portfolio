@@ -1,11 +1,145 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { HiArrowUpRight, HiArrowDownTray } from "react-icons/hi2";
 import { HiMail } from "react-icons/hi";
 import { FaGithub, FaLinkedin, FaReact, FaNodeJs } from "react-icons/fa";
-import { SiTailwindcss, SiNextdotjs, SiMongodb } from "react-icons/si";
+import {
+  SiTailwindcss,
+  SiNextdotjs,
+  SiMongodb,
+  SiStripe,
+  SiExpress,
+  SiShadcnui,
+} from "react-icons/si";
 import profileImg from "../assets/profile.png";
 
+const FULL_NAME = "Maruf Ahmed Rohan";
+
+const floatingBadges = [
+  {
+    id: "shadcn",
+    title: "shadcn/ui",
+    position: "-top-1 sm:-top-3 left-1/2 -translate-x-1/2",
+    floatClass: "animate-float-2",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#0b0b12] text-white text-sm sm:text-lg shadow-[0_0_18px_rgba(168,85,247,0.35)] border border-purple-400/40",
+    content: <SiShadcnui />,
+  },
+  {
+    id: "ts",
+    title: "TypeScript",
+    position: "top-6 left-3 sm:top-8 sm:-left-1",
+    floatClass: "animate-float-1",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#007acc] text-white font-bold text-xs sm:text-base shadow-[0_0_18px_rgba(0,122,204,0.6)] border border-blue-400/40",
+    content: "TS",
+  },
+  {
+    id: "js",
+    title: "JavaScript",
+    position: "top-[38%] -translate-y-1/2 -left-1 sm:-left-6",
+    floatClass: "animate-float-3",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f7df1e] text-black font-black text-xs sm:text-base shadow-[0_0_18px_rgba(247,223,30,0.55)] border border-yellow-300/40",
+    content: "JS",
+  },
+  {
+    id: "stripe",
+    title: "Stripe",
+    position: "bottom-[24%] left-0 sm:-left-4",
+    floatClass: "animate-float-4",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#13112b] text-[#7a73ff] text-base sm:text-xl shadow-[0_0_18px_rgba(99,91,255,0.5)] border border-indigo-400/45",
+    content: <SiStripe />,
+  },
+  {
+    id: "mongodb",
+    title: "MongoDB",
+    position: "bottom-4 left-7 sm:bottom-5 sm:left-4",
+    floatClass: "animate-float-2",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#09180e] text-emerald-400 text-base sm:text-xl shadow-[0_0_18px_rgba(16,185,129,0.4)] border border-emerald-500/50",
+    content: <SiMongodb />,
+  },
+  {
+    id: "react",
+    title: "React",
+    position: "top-6 right-3 sm:top-8 sm:-right-1",
+    floatClass: "animate-float-3",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#08152b] text-[#61dafb] text-lg sm:text-2xl shadow-[0_0_20px_rgba(97,218,251,0.5)] border border-cyan-400/40",
+    content: <FaReact />,
+  },
+  {
+    id: "nextjs",
+    title: "Next.js",
+    position: "top-[38%] -translate-y-1/2 -right-1 sm:-right-6",
+    floatClass: "animate-float-2",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black text-white text-sm sm:text-lg font-bold shadow-[0_0_18px_rgba(255,255,255,0.25)] border border-zinc-700",
+    content: <SiNextdotjs />,
+  },
+  {
+    id: "tailwind",
+    title: "Tailwind CSS",
+    position: "bottom-[24%] right-0 sm:-right-5",
+    floatClass: "animate-float-1",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#071526] text-sky-400 text-base sm:text-xl shadow-[0_0_18px_rgba(56,189,248,0.45)] border border-sky-400/40",
+    content: <SiTailwindcss />,
+  },
+  {
+    id: "nodejs",
+    title: "Node.js",
+    position: "bottom-4 right-5 sm:bottom-5 sm:right-4",
+    floatClass: "animate-float-4",
+    boxClass:
+      "px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-[#0d1d11] text-emerald-400 font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(16,185,129,0.45)] border border-emerald-500/50 gap-1.5",
+    content: (
+      <>
+        <FaNodeJs className="text-xs sm:text-base text-emerald-400" />
+        <span>Node</span>
+      </>
+    ),
+  },
+  {
+    id: "express",
+    title: "Express.js",
+    position: "-bottom-2 sm:-bottom-3 left-1/2 -translate-x-1/2",
+    floatClass: "animate-float-1",
+    boxClass:
+      "w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#110b1d] text-zinc-200 text-base sm:text-xl shadow-[0_0_18px_rgba(192,38,211,0.35)] border border-purple-500/40",
+    content: <SiExpress />,
+  },
+];
+
 const Hero = () => {
+  const [typedName, setTypedName] = useState(FULL_NAME);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let timeout;
+
+    if (!isDeleting && typedName.length < FULL_NAME.length) {
+      timeout = setTimeout(() => {
+        setTypedName(FULL_NAME.slice(0, typedName.length + 1));
+      }, 95);
+    } else if (!isDeleting && typedName.length === FULL_NAME.length) {
+      timeout = setTimeout(() => {
+        setIsDeleting(true);
+      }, 2400);
+    } else if (isDeleting && typedName.length > 0) {
+      timeout = setTimeout(() => {
+        setTypedName(FULL_NAME.slice(0, typedName.length - 1));
+      }, 45);
+    } else {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+      }, 400);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [typedName, isDeleting]);
+
   return (
     <section
       id="home"
@@ -17,7 +151,7 @@ const Hero = () => {
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center my-auto">
         {/* Left Column: Image with Orbiting Floating Icons */}
-        <div className="lg:col-span-5 flex items-center justify-center relative py-6 max-w-full overflow-hidden sm:overflow-visible">
+        <div className="lg:col-span-5 flex items-center justify-center relative py-10 sm:py-12 max-w-full overflow-hidden sm:overflow-visible">
           {/* Ambient Radial Spotlight */}
           <div className="absolute w-64 h-64 sm:w-96 sm:h-96 bg-gradient-to-tr from-purple-600/35 via-fuchsia-600/25 to-purple-400/20 rounded-full blur-2xl animate-pulse-glow pointer-events-none"></div>
 
@@ -39,58 +173,23 @@ const Hero = () => {
           </div>
 
           {/* Orbiting Floating Tech Badges */}
-          {/* 1. TypeScript (Top-Left) */}
-          <div className="absolute top-2 left-2 sm:-left-2 z-10 animate-float-1">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#007acc] text-white flex items-center justify-center font-bold text-xs sm:text-base shadow-[0_0_18px_rgba(0,122,204,0.6)] border border-blue-400/40">
-              TS
+          {floatingBadges.map((badge) => (
+            <div
+              key={badge.id}
+              title={badge.title}
+              aria-label={badge.title}
+              className={`absolute ${badge.position} z-10 ${badge.floatClass}`}
+            >
+              <div
+                className={`flex items-center justify-center transition-transform duration-300 hover:scale-110 ${badge.boxClass}`}
+              >
+                {badge.content}
+              </div>
             </div>
-          </div>
-
-          {/* 2. JavaScript (Middle-Left) */}
-          <div className="absolute top-1/2 -translate-y-1/2 left-0 sm:-left-6 z-10 animate-float-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f7df1e] text-black flex items-center justify-center font-black text-xs sm:text-base shadow-[0_0_18px_rgba(247,223,30,0.55)] border border-yellow-300/40">
-              JS
-            </div>
-          </div>
-
-          {/* 3. MongoDB (Bottom-Left) */}
-          <div className="absolute bottom-3 left-4 sm:left-2 z-10 animate-float-2">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#09180e] text-emerald-400 flex items-center justify-center text-base sm:text-xl shadow-[0_0_18px_rgba(16,185,129,0.4)] border border-emerald-500/50">
-              <SiMongodb />
-            </div>
-          </div>
-
-          {/* 4. Node.js (Bottom-Right) */}
-          <div className="absolute bottom-2 right-4 sm:right-6 z-10 animate-float-4">
-            <div className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-[#0d1d11] text-emerald-400 font-bold text-[11px] sm:text-sm shadow-[0_0_18px_rgba(16,185,129,0.45)] border border-emerald-500/50 flex items-center gap-1.5">
-              <FaNodeJs className="text-xs sm:text-base text-emerald-400" />
-              <span>Node</span>
-            </div>
-          </div>
-
-          {/* 5. Tailwind CSS (Middle-Right Lower) */}
-          <div className="absolute bottom-20 right-0 sm:-right-4 z-10 animate-float-1">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#071526] text-sky-400 flex items-center justify-center text-base sm:text-xl shadow-[0_0_18px_rgba(56,189,248,0.45)] border border-sky-400/40">
-              <SiTailwindcss />
-            </div>
-          </div>
-
-          {/* 6. Next.js (Middle-Right Upper) */}
-          <div className="absolute top-1/2 -translate-y-1/2 right-0 sm:-right-5 z-10 animate-float-2">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black text-white flex items-center justify-center text-sm sm:text-lg font-bold shadow-[0_0_18px_rgba(255,255,255,0.25)] border border-zinc-700">
-              <SiNextdotjs />
-            </div>
-          </div>
-
-          {/* 7. React (Top-Right) */}
-          <div className="absolute top-3 right-3 sm:-right-1 z-10 animate-float-3">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#08152b] text-[#61dafb] flex items-center justify-center text-lg sm:text-2xl shadow-[0_0_20px_rgba(97,218,251,0.5)] border border-cyan-400/40">
-              <FaReact />
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Right Column: Written Part (matching 1st image) */}
+        {/* Right Column: Written Part */}
         <div className="lg:col-span-7 text-left space-y-6">
           {/* Tagline */}
           <div className="flex items-center gap-3 text-xs sm:text-sm tracking-[0.25em] font-semibold text-purple-300 uppercase">
@@ -102,10 +201,18 @@ const Hero = () => {
           <div className="space-y-2">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] break-words">
               Hi, I'm <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-100 break-words">
-                Maruf Ahmed Rohan
+              <span
+                className="inline-block min-h-[1.15em] text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-fuchsia-300 to-purple-100 break-words"
+                aria-label={FULL_NAME}
+              >
+                {typedName}
+                <span
+                  aria-hidden="true"
+                  className="text-purple-400 font-light animate-pulse ml-0.5"
+                >
+                  |
+                </span>
               </span>
-              <span className="text-purple-400 font-light animate-pulse ml-1">|</span>
             </h1>
 
             <p className="text-xl sm:text-3xl font-extrabold text-white pt-1">
@@ -178,7 +285,7 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Bottom Scroll Indicator (matching 1st image) */}
+      {/* Bottom Scroll Indicator */}
       <div className="flex flex-col items-center justify-center gap-1.5 text-zinc-500 pt-8 pb-2">
         <span className="text-[10px] tracking-[0.3em] uppercase font-bold text-zinc-500">
           SCROLL
